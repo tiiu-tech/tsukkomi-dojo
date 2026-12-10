@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ツッコミ道場☆ナイト ― ホットアップルパイ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Mochiy+Pop+One&family=Rampart+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="boom.css">
+<link rel="preload" as="image" href="assets/puppet/gocha_hit_cut.png">
+<link rel="preload" as="image" href="assets/puppet/fluffy_tsukkomi_cut.png">
+<link rel="preload" as="image" href="assets/alley-off.jpg">
+</head>
+<body>
+<div id="game">
+<header class="bar">
+ <h1><span class="chrome">ツッコミ道場</span><em>☆NIGHT</em><small>ホットアップルパイ</small></h1>
+ <div class="tally">
+  <span class="vibe" id="vibe" data-v="2">ノリ <b>ぼちぼち</b><i><em></em><em></em><em></em><em></em></i></span>
+  <button class="trackbtn" id="trackBtn" title="曲を変える">♪</button>
+  <span class="bpmtag" id="bpm">138BPM</span>
+  <button class="bgm" id="bgmBtn" aria-pressed="true">BGM ♪</button>
+  <span class="mekuri" id="round">開演前</span>
+  <span class="mictag off" id="micTag">🎤 未確認</span>
+  <span class="pts"><b id="score">0</b>pt</span>
+ </div>
+</header>
+
+<main class="theater">
+ <section class="stage" id="stage">
+  <div class="lamp" aria-hidden="true"></div>
+  <div class="lines" aria-hidden="true"></div>
+  <img class="who gocha" id="gochaImg" src="assets/puppet/gocha_idle_x.png" alt="ゴチャゴチャ（ボケ）">
+  <img class="who fluffy" id="fluffyImg" src="assets/puppet/fluffy_official.png" alt="フラッフィーマスクマスター（ツッコミ＝あなた）">
+
+  <div class="fuda" id="fuda" hidden>
+   <span class="hanko" id="speaker">ボケ</span>
+   <p id="text"></p>
+  </div>
+  <div class="sirenlight" aria-hidden="true"></div>
+  <div class="puriwall" id="puriWall" aria-hidden="true"></div>
+  <img class="bin" id="bin" src="assets/bin.png" alt="蹴飛ばされたゴミ箱（拍に合わせて叩き返す）" hidden>
+  <div class="shock" id="shock" aria-hidden="true"></div>
+  <div class="harisen" id="harisen" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <!-- 音ゲー: カウントの輪と判定 -->
+  <div class="ring" id="ring" hidden><i></i><b id="count"></b></div>
+  <p class="cue" id="cue" aria-live="polite"></p>
+  <div class="guide" id="guide" hidden>
+   <p class="gt">遊び方（声だけでOK）</p>
+   <div class="steps">
+    <div><b>1</b><i>👂</i><p>ゴチャゴチャの<br>ボケを<em>聞く</em></p></div>
+    <div><b>2</b><i>3・2・1</i><p>カウントを<br><em>待つ</em></p></div>
+    <div><b>3</b><i>📣</i><p>「今!!」で<br><em>デカい声でツッコむ</em></p></div>
+   </div>
+   <p class="gs">正解のセリフはない。アンタが一番おもろいと思うツッコミを言うたらええ。<br>点数は <em>声の大きさ</em>・<em>ノリ（拍ぴったり）</em>・<em>キレ（勢い）</em> で決まる</p>
+   <button class="play" id="guideOk">わかった!</button>
+  </div>
+  <p class="judge" id="judge" aria-live="polite"></p>
+  <p class="combo" id="combo"></p>
+  <p class="slam" id="slam" aria-hidden="true"></p>
+  <p class="uke" id="uke" aria-live="polite"></p>
+  <p class="fxstamp" id="fxstamp" hidden></p>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="curtain" id="curtain" aria-hidden="true"><i></i></div>
+
+  <!-- 操作と結果もぜんぶ画面の中（路地の看板・貼り紙として） -->
+  <div class="lane" id="lane" hidden aria-hidden="true">
+   <span class="slot">3</span><span class="slot">2</span><span class="slot">1</span><span class="slot star">★</span>
+   <i class="cursor"></i>
+  </div>
+  <div class="choices" id="choices" hidden></div>
+  <div class="mic" id="micBox" hidden>
+   <p id="micPrompt">今や!! ツッコめ!!</p>
+   <div class="meter"><i id="meter"></i></div>
+  </div>
+  <div class="result" id="result" hidden></div>
+  <div class="intro flyer" id="intro">
+   <p class="ft">遊び方</p>
+   <ol>
+    <li>ゴチャゴチャのボケを<b>聞く</b></li>
+    <li>自分の言葉で<b>ツッコむ</b>（正解なし）</li>
+    <li>ウケるほど点が上がる。スベるとテンポが上がって、続くと<b>サイレン</b>が…</li>
+   </ol>
+   <p class="rule">点数＝声の大きさ・ノリ（拍）・キレ</p>
+   <p class="note">声はこの画面の中だけで使い、保存も送信もしません。イヤホン推奨。ネタ：FILE 26「国策プロパガンダ漫才」（創作・風刺）</p>
+  </div>
+
+  <div class="miccheck" id="micCheck" hidden>
+   <p class="mt">マイクのテスト</p>
+   <p class="mm" id="mcMsg"></p>
+   <div class="mbar"><i id="mcBar"></i></div>
+   <div class="mbtns"><button class="play" id="mcGo" hidden>これで始める ▶</button><button class="playsub" id="mcSkip">声出さんと始める</button><button class="playsub" id="mcTap">マイクなし（ボタン）で遊ぶ</button><button class="playsub" id="mcRetry" hidden>閉じる</button></div>
+  </div>
+  <div class="think" id="think" hidden>
+   <p class="tk">ゴチャのボケ</p>
+   <p class="tb" id="thinkBoke"></p>
+   <p class="tp">ここがヘン👉 <b id="thinkPoint"></b></p>
+   <p class="tm" id="thinkMode"></p>
+   <div class="tbtns"><button class="play" id="thinkGo">準備OK!</button><button class="playsub" id="thinkAgain">🔁 もう一回聞く</button></div>
+  </div>
+  <div class="start" id="start">
+   <div class="placard">
+    <p class="kicker">ゴチャゴチャ横丁　深夜の路上漫才</p>
+    <h2 class="chrome">ツッコミの<br>練習</h2>
+    <p class="sound">🔊 音が出るで。スマホはマナーモードを切って音量を上げてな</p>
+    <p class="lead">ボケはゴチャゴチャ、ツッコミはアンタの声♪<br>ビートに合わせて、ここぞで叫べ</p>
+    <p class="micstat" id="micStat">🎤 マイク：PLAYを押すと確認するで</p>
+    <div class="playbtns">
+     <button id="startMic" class="play">▶ PLAY<small>マイクでツッコむ</small></button>
+     <button id="startTap" class="playsub">マイクなしで遊ぶ（スペースキー）</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+</main>
+</div>
+<script>
+// ゲーム全体を1枚の枠として、画面に収まるよう丸ごと拡大縮小する
+function fitGame(){const v=window.visualViewport,W=v?v.width:innerWidth,H=v?v.height:innerHeight,g=document.getElementById('game'),vert=H>W;
+ // 縦長の画面は430px幅の縦の枠、横長は1280×778の横の枠
+ const fw=vert?430:1280,fh=vert?Math.max(640,Math.min(1000,Math.round(430*H/W))):778,s=Math.min(W/fw,H/fh);
+ document.body.classList.toggle('vert',vert);g.style.setProperty('--fh',fh+'px');
+ window.__gs=s;g.style.setProperty('--gs',s);g.style.setProperty('--gx',(W-fw*s)/2+'px');g.style.setProperty('--gy',(H-fh*s)/2+'px')}
+addEventListener('resize',fitGame);window.visualViewport&&visualViewport.addEventListener('resize',fitGame);addEventListener('orientationchange',()=>setTimeout(fitGame,250));fitGame();
+</script>
+<script src="boom.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
