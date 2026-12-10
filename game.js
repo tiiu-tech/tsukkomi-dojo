@@ -661,9 +661,9 @@ function thinkGate(r){
  return new Promise(resolve=>{
   const t=$('think');$('thinkBoke').textContent=r.boke;$('thinkCtx').textContent=r.at>=2?'フラッフィー「'+SCRIPT[r.at-2]+'」':'';$('thinkPoint').textContent=r.point||'どこがヘンか探してみ';
   $('thinkMode').textContent=mode==='mic'?'言うこと決まったら押して。3・2・1の「今!!」で声に出してツッコむ':'決まったら押して。3・2・1の「今!!」でツッコむボタン';
-  t.hidden=false;cue('');$('fuda').hidden=true;
+  t.hidden=false;cue('');$('fuda').hidden=true;window.Rec?.pause(); // 考えてる時間は録画に入れない
   let done=false;
-  const fin=()=>{if(done)return;done=true;document.removeEventListener('keydown',key);t.hidden=true;$('fuda').hidden=false;resolve()};
+  const fin=()=>{if(done)return;done=true;window.Rec?.resume();document.removeEventListener('keydown',key);t.hidden=true;$('fuda').hidden=false;resolve()};
   const key=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();fin()}};
   document.addEventListener('keydown',key);$('thinkGo').onclick=fin;
   $('thinkAgain').onclick=()=>{speak('gocha',`gocha_${r.id}.wav`,r.boke)};
@@ -712,9 +712,11 @@ async function playRound(r){
  setGocha('idle');setFluffy('idle');
  setGocha('idle');setFluffy('idle');
  const token=++roundToken;
+ const clipLabel=last?'ラスト':`${index+1}問目`;
  // ここまでの漫才を通しで（ゴチャもフラッフィーも喋る）。タップで1行とばせる
  if(pos<r.at-1){stageMode(null);cue('👂 漫才を聞いてな（タップでとばせる）','listen');bgmLevel(1,.16);
-  for(;pos<r.at-1;pos++){await sayLine(pos,token);if(token!==roundToken)return}}
+  for(;pos<r.at-1;pos++){if(pos===r.at-2)window.Rec?.clipStart(clipLabel);await sayLine(pos,token);if(token!==roundToken)return}}
+ window.Rec?.clipStart(clipLabel); // 直前のセリフがない時はボケから
  stageMode('boke');showLine('boke',r.boke);cue('👂 ボケを聞いて…','listen');bgmLevel(Math.min(layer(),1),.26);
  const g=$('gochaImg');g.classList.add('talk','rampage');g.classList.toggle('wild',bgm.bpm>bgm.base+.5);
 
@@ -822,7 +824,9 @@ async function playRound(r){
   <button class="next" id="next">${last?'結果発表〜!!':'次いこ↑'}</button></div>`;
  if(clip&&picked){let k=FX_ORDER.indexOf(fxKey);$('again1').onclick=()=>{k=(k+1)%FX_ORDER.length;playClip(clip,FX_ORDER[k])}}
  inRound=false;
+ const endClip=()=>window.Rec?.clipEnd({pts,name:j.name});const clipT=setTimeout(endClip,2200);
  await new Promise(r=>$('next').onclick=r);
+ clearTimeout(clipT);endClip();
  undoEv?.();await Boom.burst();
  stopPlaying();
  pos=r.at+1;

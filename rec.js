@@ -140,6 +140,14 @@
  }
 
  // ---------- 録画の開始・停止 ----------
+ // 全部の録画（S.rec）と、1問ずつの名場面クリップ（S.cur）を同じ映像・音から同時に録る
+ // 「考える時間」は一時停止して、動画に入れない
+ const clock = () => S.paused ? S.pausedAt - S.pauseSum : performance.now() - S.pauseSum;
+ function newRec(push) {
+  const r = new MediaRecorder(S.stream, S.mime ? { mimeType: S.mime, videoBitsPerSecond: 3000000 } : {});
+  r.ondataavailable = e => { if (e.data && e.data.size) push(e.data) };
+  return r;
+ }
  function start() {
   if (!canRec || S.on) return false;
   const game = $('game'), vert = document.body.classList.contains('vert');
@@ -153,18 +161,32 @@
    if (window.__micSrc) { S.mic = t.c.createGain(); S.mic.gain.value = 1.2; window.__micSrc.connect(S.mic); S.mic.connect(S.dest) }
    tracks.push(...S.dest.stream.getAudioTracks());
   }
-  S.mime = pickMime(); S.chunks = []; S.blob = null;
-  try { S.rec = new MediaRecorder(new MediaStream(tracks), S.mime ? { mimeType: S.mime, videoBitsPerSecond: 3000000 } : {}) } catch (e) { return false }
-  S.rec.ondataavailable = e => { if (e.data && e.data.size) S.chunks.push(e.data) };
+  S.stream = new MediaStream(tracks);
+  S.mime = pickMime(); S.chunks = []; S.blob = null; S.clips = []; S.cur = null; S.paused = false; S.pauseSum = 0;
+  try { S.rec = newRec(d => S.chunks.push(d)) } catch (e) { return false }
   S.rec.start(1000); S.on = true; S.t0 = performance.now();
   S.timer = setInterval(frame, 1000 / 30); frame();
-  const tag = $('recTag'); tag.hidden = false;
+  $('recTag').hidden = false;
   return true;
  }
+ function pause() { if (!S.on || S.paused) return; S.paused = true; S.pausedAt = performance.now(); for (const r of [S.rec, S.cur && S.cur.rec]) try { r && r.state === 'recording' && r.pause() } catch (e) { } }
+ function resume() { if (!S.on || !S.paused) return; S.paused = false; S.pauseSum += performance.now() - S.pausedAt; for (const r of [S.rec, S.cur && S.cur.rec]) try { r && r.state === 'paused' && r.resume() } catch (e) { } }
+ function clipStart(label) {
+  if (!S.on || S.cur) return;
+  const c = { label, chunks: [], t0: clock(), info: null };
+  try { c.rec = newRec(d => c.chunks.push(d)); c.rec.start(1000); if (S.paused) c.rec.pause() } catch (e) { return }
+  S.cur = c;
+ }
+ function clipEnd(info) {
+  const c = S.cur; if (!c) return Promise.resolve(); S.cur = null; c.info = info || c.info; c.sec = (clock() - c.t0) / 1000;
+  return new Promise(res => { c.rec.onstop = () => { c.blob = new Blob(c.chunks, { type: (S.mime || 'video/webm').split(';')[0] }); if (c.blob.size) S.clips.push(c); res() }; try { c.rec.stop() } catch (e) { res() } });
+ }
  function stop() {
-  return new Promise(res => {
+  return new Promise(async res => {
    if (!S.on) return res(null);
-   S.on = false; clearInterval(S.timer); $('recTag').hidden = true;
+   if (S.paused) resume();
+   await clipEnd();
+   S.on = false; clearInterval(S.timer); $('recTag').hidden = true; S.sec = (clock() - 0 - S.t0) / 1000;
    S.rec.onstop = () => {
     try { const t = window.recTap && window.recTap(); if (t && S.dest) t.master.disconnect(S.dest); if (S.mic) { window.__micSrc && window.__micSrc.disconnect(S.mic); S.mic = null } } catch (e) { }
     S.blob = new Blob(S.chunks, { type: (S.mime || 'video/webm').split(';')[0] }); res(S.blob);
@@ -175,23 +197,64 @@
  // マイクがあとから開いたら録画にも混ぜる
  function addMic(src) { if (!S.on || S.mic || !window.recTap) return; const t = window.recTap(); S.mic = t.c.createGain(); S.mic.gain.value = 1.2; src.connect(S.mic); S.mic.connect(S.dest) }
 
- // ---------- 保存・シェアの札 ----------
- function fileName() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `tsukkomi-rehearsal_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.${S.blob.type.includes('mp4') ? 'mp4' : 'webm'}` }
+ // ---------- 保存・シェアの札（SNSごと） ----------
+ const GAME_URL = 'https://tiiu-tech.github.io/tsukkomi-dojo/';
+ // 長さの上限（秒）：X は無料アカウント、Reels・ショートは最大3分
+ const SNS = [
+  { key: 'x', name: 'X', max: 140, tags: '#ツッコミリハーサル #漫才 #ツッコミ', up: 'https://x.com/compose/post' },
+  { key: 'tt', name: 'TikTok', max: 600, tags: '#ツッコミリハーサル #漫才 #ツッコミ #お笑い', up: 'https://www.tiktok.com/tiktokstudio/upload' },
+  { key: 'ig', name: 'Instagram', max: 180, tags: '#ツッコミリハーサル #漫才 #ツッコミ #リール', up: 'https://www.instagram.com/' },
+  { key: 'yt', name: 'YouTubeショート', max: 180, tags: '#Shorts #ツッコミリハーサル #漫才', up: 'https://www.youtube.com/upload' }
+ ];
+ const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+ function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}` }
+ function caption(sns, item) {
+  const what = item.info ? `${item.label}のツッコミ「${item.info.name}」${item.info.pts}pt` : '漫才に通しでツッコんでみた';
+  return `${what}\n${sns.tags}\n${sns.key === 'ig' || sns.key === 'tt' ? 'プロフのリンクから遊べるで' : '遊ぶ→ ' + GAME_URL}`;
+ }
+ let toastT = 0;
+ function toast(msg) { const t = $('recToast'); if (!t) return; t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 4200) }
  function showDone() {
   if (!S.blob || !S.blob.size) return;
-  const box = $('recDone'), url = URL.createObjectURL(S.blob), name = fileName();
-  const file = new File([S.blob], name, { type: S.blob.type });
-  const shareOk = navigator.canShare && navigator.canShare({ files: [file] });
-  const sec = Math.round((performance.now() - S.t0) / 1000);
-  box.innerHTML = `<p class="rt">🎬 録画できたで（${Math.floor(sec / 60)}分${sec % 60}秒）</p>
-   <video src="${url}" controls playsinline></video>
-   <div class="rbtns">${shareOk ? '<button class="play" id="recShare">📤 シェア・保存</button>' : ''}
-   <a class="playsub" id="recDl" href="${url}" download="${name}">⬇ 動画を保存</a>
-   <button class="playsub" id="recClose">閉じる</button></div>
-   <p class="rn">${S.blob.type.includes('mp4') ? '' : 'この端末ではWebM形式で保存されるで（Xに上げるならmp4に変換してな）。'}読み上げのセリフの声は入らへん（字幕は入る）。</p>`;
-  box.hidden = false;
-  if (shareOk) $('recShare').onclick = async () => { try { await navigator.share({ files: [file], text: '#ツッコミリハーサル で漫才にツッコんでみた' }) } catch (e) { } };
-  $('recClose').onclick = () => { box.hidden = true };
+  const box = $('recDone'), ext = S.blob.type.includes('mp4') ? 'mp4' : 'webm';
+  const items = [...S.clips.map((c, i) => ({ ...c, id: 'c' + i, name: `tsukkomi-rehearsal_${stamp()}_${String(i + 1).padStart(2, '0')}.${ext}` })),
+   { label: '全部', id: 'all', blob: S.blob, sec: S.sec, info: null, name: `tsukkomi-rehearsal_${stamp()}.${ext}` }];
+  items.forEach(it => { it.url = URL.createObjectURL(it.blob); it.file = new File([it.blob], it.name, { type: it.blob.type }) });
+  const best = S.clips.reduce((b, c, i) => c.info && (!b || c.info.pts > b.info.pts) ? { ...c, id: 'c' + i } : b, null);
+  let sel = items.find(it => it.id === (best ? best.id : 'all'));
+  box.innerHTML = `<p class="rt">🎬 録画できたで</p>
+   <div class="clips">${items.map(it => `<button class="chip${it.id === sel.id ? ' on' : ''}" data-id="${it.id}">${it.id === 'all' ? '📼 全部' : (best && it.id === best.id ? '★ ' : '') + it.label}<small>${mmss(it.sec)}${it.info ? '・' + it.info.pts + 'pt' : ''}</small></button>`).join('')}</div>
+   <video id="recVideo" controls playsinline></video>
+   <p class="rh">${S.clips.length ? '1問ずつの名場面クリップは、ボケ→ツッコミ→反応だけ（考えてる時間は入らへん）' : ''}</p>
+   <div class="sns">${SNS.map(s => `<button class="snsb ${s.key}" data-k="${s.key}">${s.name}<small></small></button>`).join('')}</div>
+   <div class="rbtns"><button class="playsub" id="recShare">📤 その他・保存</button><button class="playsub" id="recClose">閉じる</button></div>
+   <p class="rn">${ext === 'mp4' ? '' : 'この端末ではWebM形式になるで（SNSに上げるならmp4に変換してな）。'}読み上げのセリフの声は入らへん（字幕は入る）。</p>
+   <p class="rtoast" id="recToast" hidden></p>`;
+  const paintSel = () => {
+   $('recVideo').src = sel.url;
+   box.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.id === sel.id));
+   box.querySelectorAll('.snsb').forEach(b => { const s = SNS.find(x => x.key === b.dataset.k), over = sel.sec > s.max + 1; b.classList.toggle('over', over); b.querySelector('small').textContent = over ? `${mmss(s.max)}まで` : 'に上げる' });
+  };
+  box.querySelectorAll('.chip').forEach(b => b.onclick = () => { sel = items.find(it => it.id === b.dataset.id); paintSel() });
+  const canShare = f => { try { return navigator.canShare && navigator.canShare({ files: [f] }) } catch (e) { return false } };
+  const download = it => { const a = document.createElement('a'); a.href = it.url; a.download = it.name; document.body.append(a); a.click(); a.remove() };
+  box.querySelectorAll('.snsb').forEach(b => b.onclick = async () => {
+   const s = SNS.find(x => x.key === b.dataset.k);
+   if (sel.sec > s.max + 1) { toast(`${s.name}は${mmss(s.max)}までやで。上の名場面クリップを選んでな`); return }
+   const cap = caption(s, sel);
+   try { await navigator.clipboard.writeText(cap) } catch (e) { }
+   if (canShare(sel.file)) {
+    toast(`キャプションをコピーしたで。出てきた一覧から「${s.name}」を選んで、説明欄に貼り付けてな`);
+    try { await navigator.share({ files: [sel.file], text: cap }) } catch (e) { }
+   } else {
+    download(sel);
+    toast(`動画を保存して、キャプションをコピーしたで。開いた${s.name}の画面で動画を選んで、説明欄に貼り付けてな`);
+    window.open(s.up, '_blank', 'noopener');
+   }
+  });
+  $('recShare').onclick = async () => { if (canShare(sel.file)) { try { await navigator.share({ files: [sel.file], text: '#ツッコミリハーサル で漫才にツッコんでみた' }) } catch (e) { } } else download(sel) };
+  $('recClose').onclick = () => { box.hidden = true; $('recVideo').pause() };
+  box.hidden = false; paintSel();
  }
 
  // ---------- 看板のスイッチ ----------
@@ -203,6 +266,6 @@
   b.onclick = () => { S.want = !S.want; try { localStorage.setItem('tsk_rec', S.want ? '1' : '0') } catch (e) { } paint() };
   $('recTag').onclick = async () => { await stop(); showDone() };
  }
- window.Rec = { get want() { return S.want && canRec }, get on() { return S.on }, start, stop, showDone, addMic };
+ window.Rec = { get want() { return S.want && canRec }, get on() { return S.on }, start, stop, showDone, addMic, pause, resume, clipStart, clipEnd };
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
