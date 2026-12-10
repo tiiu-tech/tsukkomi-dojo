@@ -647,3 +647,8 @@ body.vert .flyer .rule{font-size:11px}
 body.vert .flyer .note{font-size:9px}
 body.vert .fuda{width:94%;max-width:94%}
 body.vert .result:has(.banzuke){bottom:auto}
+/* 漫才の通し：フラッフィーの字幕と、考える時間の「直前の流れ」 */
+.fuda.fl .hanko{background:rgba(25,230,255,.35)}
+.think .tc{margin:0 0 8px;font:700 14px/1.5 var(--goth);color:#9fd8e6;opacity:.9}
+.think .tc:empty{display:none}
+body.vert .think .tc{font-size:12px}

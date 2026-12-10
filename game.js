@@ -55,6 +55,13 @@ const FINAL={point:'国は好き。でも自分へのツッコミは……受け
 const ROUND_COUNT=8; // 7問＋締め
 
 
+// 漫才の全セリフ（manzai-propaganda.js と同じ並び）。偶数＝ゴチャゴチャ、奇数＝フラッフィー
+// ツッコミどころ（TURN_AT の行）だけプレイヤーの番。そのフラッフィーの本家セリフは流さない
+const SCRIPT=["政府広報まで漫才始めたんやって。俺ら、商売敵が国になったで。","競争相手の予算だけ桁が違うわ。","夫婦漫才のキャラ、名前なんやっけ。「ふやすで・はらうで」やった？","勝手に名前つけるな！ 予算組む側と払う側でコンビ組ますな！ 安全保障を説明する政府広報の話や。","これ、第1話で俺らが言うてたやつやん。「番組の提供とネタの提供元が同じ名前」。","スポンサーの不祥事も時事漫才でいじる、いう話やったな。","ニュースで企業が頭下げて、CMで同じ名前が「明るい未来をお届けします」。","未来より、さっきの説明届けてくれ。","今回は、漫才を作った会社が、その漫才のニュースでいじられる側になっとる。","テレビのスポンサーと同じ契約いう意味やないけど、金を出す側、作る側、ツッコまれる側の距離が近いな。","国が仕事を発注して、会社が漫才を納品して、俺らに時事ネタが納品される。","最後の発注だけ誰もしてへん。","「この風刺は、ご覧の政策の提供でお送りしております」。","協賛みたいに読むな！ 勝手にツッコんでるだけや！","第1話の伏線、国の予算で回収してくれたん？","俺らには一円も来てへん！ ネタの仕入れ先が壮大なだけや！","でもその会社って、漫才の賞レースを主催する側でもあるやん。","テレビ局と一緒に、大きな大会も開いてるな。","そら俺やったら怖いわ。主催する側いじったら、出禁になるやん！","なるって決めつけるな！ 今、お前の想像で受付閉めたやろ。","ネタを書く前に「これ言うても出してもらえるかな」って、頭の中で予選始まってまう。","自分で自分を一回戦落ちにしてるやん。","「主催者さんをいじるネタです」「はい、エントリー取り消しとこ」。一人二役。","その一人芝居を、まずやめろ。","でも別に、あの舞台に出んでも、自分らで場所作ったらええやんって。","せやから、ここ作ったんやろ！ 第1話で時事漫才やる言うて！","審査員の顔色より、お客さんの顔が見える場所。","ええやん。よその舞台を目指す人は目指したらええ。俺らはここで喋れる。","もう、出禁が怖ない。俺ら、入口から作ったから。","せや。借りた舞台の空気が気になるなら、自分らで幕開けたらええ。","ほな、俺が主催者やな。フラッフィー、俺いじったら出禁。","作って三秒で、さっきのお前が怖がってた舞台にするな！","俺らにも来るかな。「ゴチャゴチャさん、国の話を分かりやすく」。","お前はまず自分の名前を整理せえ。","親しみやすい関西弁で、防衛力を強化しましょか〜。","たこ焼きの追加注文みたいに言うな。","中身は軍事、口当たりはお茶の間。","砂糖まぶしても、予算の桁は減らへんぞ。","俺には説明いうより、結論まで手ぇ引いて連れてく感じに見える。","ほな漫才やったら、途中でちゃんとツッコまな。","「必要なんや」「せやな」「増やそか」「せやな」。","それコンビやない。承認ボタンが二個あるだけや。","X見たら怒ってる人もおるやん。親しみを届けたら、警戒心が返送されてきた。","ただ、タイムラインを国民全員の挙手に数えるなよ。","でも俺、国は好きやで。防衛産業が儲かるのも、内心ええやんって思ってる派。","ほな、さっきから何に怒ってんねん。","あの漫才で俺を丸め込めると思われてること。","政策より、客としてナメられたことに怒ってたんか！","国のこと考えてるし、産業も育ってほしい。でも笑いの好みまで国に任せてへん。","防衛には賛成する部分あるけど、そのボケには賛成できません、と。","せや。「国を守るためです」言われても、つまらん漫才まで守備範囲に入れんといて。","お笑いの評価だけ、専守防衛やな。","俺らの方が見た目も喋りもクールやし。","全身緑の毛玉が、防衛政策から自分の宣伝に着地すな。","でも「防衛産業」って呼んだら、軍需産業やなくなるん？","軍向けの兵器や装備を作る部分は重なる。名前を柔らかくしても製品は変わらん。","国内では「守る備え」。外から見たら「あっち、軍備増やしとる」。","そう受け取られることはある。目的の説明と、相手の受け止めは別や。","玄関に「安心グッズ」置いたんです、って戦車停めたら？","隣人は商品名より砲身を見るわ。","向こうも安心のために戦車買う。こっちは不安になってもう一台。","全員「安心」を買って、町内いちばん落ち着かへん。","せやから俺は、防衛産業は応援するけど、名前だけでリスクが消えるとは思ってへん。","それは両立するわ。応援するからこそ、何をどこまでやるんか聞いたらええ。","軍需メーカーは緊張が高まって注文増えたら儲かる場合があるやろ。","せやから、契約と政治への働きかけと、誰が利益を得るかを見る意味がある。","首相の顔だけ替えて、請求書の宛先がずっと同じやったら？","顔写真だけ更新される定期購入か。そこを調べるのが大事やな。","政府批判するより、メーカーに質問した方がええ時もある。","両方に聞けるやろ。どっちか一社しかレビュー書けへん通販ちゃうぞ。","産業が儲かるのはええ。でも「誰が、何で儲かるか」は聞きたい。","応援と白紙委任は違うからな。","見積もり見せて、リスク説明して、漫才だけ別料金にして。","そこだけ返品する気満々やないか！","広報の仕事って、国から金もらえたら何でもやるんかな。","動機も金額も確認せんと決めつけるな。受託した内容と、実際の説明を批評せえ。","ほな架空の俺の話。国を守る案件です！ 守るのは当社の売上です！","今、守備範囲が会社の玄関まで縮んだぞ。","親しみやすくして炎上したら、国も会社も評判損して、誰が得すんねん。","広報の成果は再生数だけやないからな。納得したか、信頼したかや。","俺ら、あんな炎上まねできひんな。","再現しようとすな。漫才の目標を火災報知器にするな。","国も好き。産業が儲かるのもええ。けど、広報にツッコむ場所も欲しい。","せやからこの舞台や。賛成してる奴まで黙らせたら、もう客席やなくて点呼や。","ほな俺らも、分かりやすい国防漫才を。「ご予算、追加しときますね〜」。","頼んでへん！ 国民の同意を、お通し扱いすな！","でも国防は冗談ちゃうからな。","せや。せやから漫才にしても、疑問まで笑い飛ばしたらあかん。","最後に、俺が作った理解度チェック。「国は好きですか」「はい」。「防衛産業の利益は」「ええやん」。","ほな「この漫才は面白かったですか」。","「いいえ」。","そこだけ別々に答えられてええねん！","えっ、俺らの漫才のアンケートやったん？ ほな「いいえ」は出禁。","また入口閉めんな！ 自分らで作った舞台やろ！","せやった。国は好き。でも俺へのツッコミは……。","そこも受け入れろ！ もうええわ！"];
+const TURN_AT=[3,7,11,13,23,31,35,41,59,73,85];
+ROUNDS.forEach((r,i)=>r.at=TURN_AT[i]);FINAL.at=95;
+ROUNDS[0].tail='安全保障を説明する政府広報の話や。'; // ツッコミのあと、フラッフィーが続けて言う
+
 // ================= 基本 =================
 const PICK={honke:{pts:50,name:'本家'},oshii:{pts:25,name:'惜しい'},suberi:{pts:0,name:'スベり'}};
 const $=id=>document.getElementById(id);
@@ -63,14 +70,15 @@ const until=perf=>sleep(Math.max(0,perf-performance.now()));
 const IMG={gocha:'assets/puppet/gocha_idle_x.png',gochaHit:'assets/puppet/gocha_hit_cut.png',
  fluffy:'assets/puppet/fluffy_official.png',fluffyHit:'assets/puppet/fluffy_tsukkomi_cut.png'};
 
-let guideSeen=false,roundToken=0,mode='tap',rounds=[],index=0,total=0,maxTotal=0,combo=0,maxCombo=0,best=null;
+let pos=0,guideSeen=false,roundToken=0,mode='tap',rounds=[],index=0,total=0,maxTotal=0,combo=0,maxCombo=0,best=null;
 let inRound=false,vibe=2,siren=0,comeback=false,puris=[],bonusPts=0;
 const VIBE=['冷えてる','ぼちぼち','温まってきた','大盛り上がり'];
 const BASE_BPM=150;
 
 // ================= 読み上げ =================
-function voice(){
+function voice(character){
  const v=(window.speechSynthesis?.getVoices()||[]).filter(x=>x.lang.toLowerCase().startsWith('ja'));
+ if(character==='fluffy'){const m=v.find(x=>/otoya|hattori|ichiro|keita|male|男性/i.test(x.name));if(m)return m}
  return v.find(x=>/kyoko/i.test(x.name))||v[0]||null;
 }
 function say(character,text,pitch,rate){
@@ -78,7 +86,7 @@ function say(character,text,pitch,rate){
  if(!synth)return sleep(Math.max(900,text.length*110));
  return new Promise(resolve=>{
   const u=new SpeechSynthesisUtterance(text);
-  u.lang='ja-JP';u.voice=voice();
+  u.lang='ja-JP';u.voice=voice(character);
   u.rate=rate??(character==='gocha'?1.15:1.0);
   u.pitch=pitch??(character==='gocha'?1.4:1.08);
   let done=false;const finish=()=>{if(!done){done=true;resolve()}};
@@ -100,12 +108,27 @@ function voiceFile(name){
  voiceBuf[name]??=fetch('assets/voice/'+name).then(r=>r.arrayBuffer()).then(a=>ctx().decodeAudioData(a)).catch(()=>null);
  return voiceBuf[name];
 }
+let curSrc=null,skipLine=null;
+// iPhone: 読み上げは最初の1回をタップの中で鳴らしておかないと出ない
+document.addEventListener('click',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{once:true,capture:true});
+// 台本の1行を読む（タップでとばせる）
+async function sayLine(i,token){
+ const who=i%2===0?'gocha':'fluffy',text=SCRIPT[i];
+ showLine(who,text);
+ const el=who==='gocha'?$('gochaImg'):$('fluffyImg');el.classList.add('talk');
+ const r=ROUNDS.find(x=>x.at-1===i)||(FINAL.at-1===i?FINAL:null);
+ const file=who==='gocha'&&r?`gocha_${r.id}.wav`:`line_${String(i).padStart(2,'0')}.wav`;
+ await Promise.race([speak(who,file,text),new Promise(res=>skipLine=res)]);
+ skipLine=null;el.classList.remove('talk');
+ if(token===roundToken)await sleep(220);
+}
+function skipNow(){if(!skipLine)return;try{speechSynthesis.cancel()}catch(e){}try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;skipLine()}
 async function speak(character,file,text,pitch,rate){
  const p=voiceFile(file);const buf=p&&await p;
  if(!buf)return say(character,text,pitch,rate);
  const c=ctx(),s=c.createBufferSource(),g=c.createGain();
  s.buffer=buf;s.playbackRate.value=character==='fluffy'?Math.min(1.5,pitch?pitch/1.08:1):1;g.gain.value=1.1;
- s.connect(g);g.connect(sfxBus);s.start();
+ s.connect(g);g.connect(sfxBus);s.start();curSrc=s;
  return sleep(buf.duration/s.playbackRate.value*1000+80);
 }
 
@@ -426,7 +449,8 @@ function playRemix(clip){
 function bang(el,text){el.textContent='';for(const part of text.split(/([！？])/)){if(!part)continue;if(/[！？]/.test(part)){const b=document.createElement('span');b.className='bang';b.textContent=part;el.append(b)}else el.append(part)}}
 function showLine(who,text){
  const f=$('fuda');f.hidden=false;f.classList.toggle('you',who==='you');f.classList.toggle('hint',who==='hint');
- $('speaker').innerHTML=who==='you'?'ツッ<br>コミ':who==='hint'?'例':'ボケ';
+ $('speaker').innerHTML=who==='you'?'ツッ<br>コミ':who==='hint'?'例':who==='gocha'?'ゴチャ':who==='fluffy'?'フラッフィー':'ボケ';
+ f.classList.toggle('fl',who==='fluffy');
  if(who==='hint'){$('text').textContent='好きに言うてええで　（例）'+text}else bang($('text'),text);
  f.classList.remove('in');void f.offsetWidth;f.classList.add('in');
 }
@@ -635,7 +659,7 @@ function countIn(b0){
 // ボケのあと、ツッコミを考える時間。自分で「準備OK」を押すまで待つ（時間切れなし）
 function thinkGate(r){
  return new Promise(resolve=>{
-  const t=$('think');$('thinkBoke').textContent=r.boke;$('thinkPoint').textContent=r.point||'どこがヘンか探してみ';
+  const t=$('think');$('thinkBoke').textContent=r.boke;$('thinkCtx').textContent=r.at>=2?'フラッフィー「'+SCRIPT[r.at-2]+'」':'';$('thinkPoint').textContent=r.point||'どこがヘンか探してみ';
   $('thinkMode').textContent=mode==='mic'?'言うこと決まったら押して。3・2・1の「今!!」で声に出してツッコむ':'決まったら押して。3・2・1の「今!!」でツッコむボタン';
   t.hidden=false;cue('');$('fuda').hidden=true;
   let done=false;
@@ -686,13 +710,17 @@ async function playRound(r){
  $('round').textContent=last?'ラスト':`${index+1} / ${rounds.length}`;
  $('result').hidden=true;$('fxstamp').hidden=true;
  setGocha('idle');setFluffy('idle');
+ setGocha('idle');setFluffy('idle');
+ const token=++roundToken;
+ // ここまでの漫才を通しで（ゴチャもフラッフィーも喋る）。タップで1行とばせる
+ if(pos<r.at-1){stageMode(null);cue('👂 漫才を聞いてな（タップでとばせる）','listen');bgmLevel(1,.16);
+  for(;pos<r.at-1;pos++){await sayLine(pos,token);if(token!==roundToken)return}}
  stageMode('boke');showLine('boke',r.boke);cue('👂 ボケを聞いて…','listen');bgmLevel(Math.min(layer(),1),.26);
  const g=$('gochaImg');g.classList.add('talk','rampage');g.classList.toggle('wild',bgm.bpm>bgm.base+.5);
 
  // 選択肢はなし。何を言うかは自由、上手い下手は「声の大きさ」と「ノリ（拍）」と「キレ」で決まる
  const box=$('choices');box.innerHTML='';box.hidden=true;
  const picked='honke';
- const token=++roundToken;
  const c=ctx();
  // ボケは小節の頭から
  const k0=c?Math.ceil(nextBeatAfter(c.currentTime+.05)/4)*4:0;
@@ -797,6 +825,8 @@ async function playRound(r){
  await new Promise(r=>$('next').onclick=r);
  undoEv?.();await Boom.burst();
  stopPlaying();
+ pos=r.at+1;
+ if(r.tail){res.hidden=true;setFluffy('idle');setGocha('idle');showLine('fluffy',r.tail);$('fluffyImg').classList.add('talk');await speak('fluffy','',r.tail);$('fluffyImg').classList.remove('talk')}
  res.innerHTML='';stageMode(null);$('uke').className='uke';$('combo').className='combo';$('judge').className='judge';
 }
 
@@ -806,7 +836,7 @@ function rank(p){
 
 async function run(){
  voiceReady.then(()=>{for(const r of [...ROUNDS,FINAL])voiceFile(`gocha_${r.id}.wav`)});
- index=0;total=0;maxTotal=0;combo=0;maxCombo=0;best=null;aiBest=null;comeback=false;puris=[];bonusPts=0;$('puriWall').innerHTML='';
+ index=0;pos=0;total=0;maxTotal=0;combo=0;maxCombo=0;best=null;aiBest=null;comeback=false;puris=[];bonusPts=0;$('puriWall').innerHTML='';
  $('score').textContent='0';
  rounds=[...ROUNDS,FINAL]  // ネタは頭から通しで（2026-12-11）;
  $('start').hidden=true;$('intro').hidden=true;$('result').hidden=true;
@@ -890,7 +920,7 @@ if(NO_MIC){$('startMic').innerHTML='▶ PLAY<small>ボタンでツッコむ</sma
 // ボタンで遊ぶときは遊び方カードの文言もボタン用に
 function guideForTap(){const g=$('guide');g.querySelector('.gt').textContent='遊び方（ボタンでOK）';
  const st=g.querySelectorAll('.steps>div p');st[2].innerHTML='「今!!」で<br><em>ツッコむボタン</em>';
- g.querySelector('.gs').innerHTML='ボタンを押すとフラッフィーが叫ぶ。<br>点数は <em>ノリ（拍ぴったり）</em> で決まる。マイクがあるパソコンなら自分の声でもツッコめる'}
+ g.querySelector('.gs').innerHTML='ボタンを押すとフラッフィーが叫ぶ。<br>点数は <em>ノリ（拍ぴったり）</em> で決まる。マイクを使えば自分の声でもツッコめる'}
 if(NO_MIC)guideForTap();
 $('startTap').onclick=()=>{ctx();guideForTap();micState('off');mode=AI.sample?'type':'tap';run()};
 $('bgmBtn').onclick=()=>{bgm.on=!bgm.on;$('bgmBtn').setAttribute('aria-pressed',bgm.on);$('bgmBtn').textContent=bgm.on?'BGM ♪':'BGM ×';applyVol(.1)};
@@ -901,3 +931,6 @@ window.speechSynthesis?.getVoices();
 // boom.js（演出）から使う音と画像
 Object.assign(window,{ctx,tone,noise,airhorn,scratch,laugh,confetti,purikura,IMG});
 Object.defineProperty(window,'sfxBus',{get:()=>sfxBus,configurable:true});
+
+// 漫才が流れている間は、舞台をタップすると1行とばす
+$('stage').addEventListener('pointerdown',e=>{if(skipLine&&!e.target.closest('button,.bin'))skipNow()});
