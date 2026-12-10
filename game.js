@@ -1,6 +1,3 @@
-// ホットアップルパイ ツッコミ道場
-// ボケ: ゴチャゴチャ（録音した声、なければ読み上げ）／ツッコミ: 声を拍に乗せる路地裏音ゲー。上手い下手は声の大きさ・ノリ（拍）・キレで決まる
-// ネタは FILE 26「国策プロパガンダ漫才」（manzai-propaganda.js）の台本から。honke（本家のツッコミ）は正解扱いせず、ゲームには出さない
 
 const ROUNDS=[
  {point:'夫婦漫才の名前が「ふやすで（増税）・はらうで（払う）」',boke:'夫婦漫才のキャラ、名前なんやっけ。「ふやすで・はらうで」やった？',
@@ -543,7 +540,7 @@ const AI={dict:null,sample:null,tts:null};let aiL=null,aiBest=null;
 function aiUi(){
  if(!AI.sample)return;
  $('startMic').innerHTML='▶ PLAY<small>声でツッコむ（AIが審査）</small>';
- $('startTap').textContent='文字で打ってツッコむ';
+ $('startTap')&&($('startTap').textContent='文字で打ってツッコむ');
  document.querySelector('.note').textContent='ツッコミの声は文字にしてClaudeが採点します（録音は残しません）。音が出ます。ネタ：FILE 26「国策プロパガンダ漫才」（創作・風刺）';
 }
 // AI審査は使う人の利用枠を食うので切ってある（2026-12-11 沼田さん）。戻すなら true に
@@ -887,50 +884,33 @@ async function run(){
  if(window.Rec&&Rec.on){await sleep(3000);await Rec.stop();Rec.showDone()}
 }
 
-// マイクの状態を見える化：ヘッダーの🎤札とスタート看板の一行
+// マイク：看板のスイッチで ON/OFF（最初は ON、選んだ方を覚えておく）。ON なら PLAY でそのままマイクを使う
 function micState(st){
- const tag=$('micTag'),line=$('micStat');
- const T={unknown:['🎤 未確認','off','🎤 マイク：PLAYを押すと確認するで'],on:['🎤 ON','on','🎤 マイク：使える（声でツッコむ）'],
-  off:['🎤 OFF','off','🎤 マイク：使わへん（ボタンでツッコむ）'],none:['🎤 使えへん','off','🎤 このアドレスではマイクは使えへん → ボタンで遊ぶ']}[st];
- tag.textContent=T[0];tag.className='mictag '+T[1];line.textContent=T[2];line.className='micstat '+T[1];
+ const tag=$('micTag');
+ const T={on:['🎤 ON','on'],off:['🎤 OFF','off'],none:['🎤 使えへん','off']}[st]||['🎤 ON','on'];
+ tag.textContent=T[0];tag.className='mictag '+T[1];
 }
-// PLAYのあと、マイクのテスト画面：声を出してメーターが動くのを確かめてから始める
-async function micCheck(){
- const box=$('micCheck'),msg=$('mcMsg'),bar=$('mcBar'),go=$('mcGo'),skip=$('mcSkip');
- box.hidden=false;go.hidden=true;skip.hidden=true;$('mcRetry').hidden=true;bar.style.width='0%';
- msg.textContent='マイクの許可を出してな（ブラウザの確認が出たら「許可」）';
- let run=true,done=null;
- const result=new Promise(res=>done=m=>{run=false;box.hidden=true;box.classList.remove('ok');res(m)});
- // 許可待ちの間でも「ボタンで遊ぶ」は押せる
- $('mcTap').onclick=()=>{micState('off');done('tap')};$('mcRetry').onclick=()=>done('retry');
- go.onclick=()=>done('mic');skip.onclick=()=>done('mic');
- try{if(!analyser)await openMic()}
- catch(e){msg.innerHTML='❌ マイクが使えへんかった。<br>アドレス欄の🎤や設定で「許可」にしてから、もう一回PLAY。今はボタンで遊べるで';micState('off');$('mcRetry').hidden=false;return result}
- if(!run)return result;
- micState('on');msg.textContent='🎤 「あー」って声出してみて';skip.hidden=false;
- const floor=await noiseFloor(200);let heard=false;
- const loop=()=>{if(!run)return;const v=level();bar.style.width=Math.max(0,Math.min(100,(v+60)*1.8))+'%';
-  if(!heard&&v>floor+14&&v>-42){heard=true;msg.textContent='✅ 聞こえた！ これで声でツッコめる';go.hidden=false;skip.hidden=true;box.classList.add('ok')}
-  requestAnimationFrame(loop)};loop();
- return result;
-}
-$('startMic').onclick=async()=>{
- ctx();
- if(AI.sample){mode='ai';run();return}
- const m=await micCheck();
- if(m==='retry')return;
- mode=m;run();
-};
-// マイクが使えない画面（スマホでhttpのアドレス等）はボタンで遊ぶ表示に
 const NO_MIC=!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
-if(NO_MIC)micState('none');else micState('unknown');
-if(NO_MIC){$('startMic').innerHTML='▶ PLAY<small>ボタンでツッコむ</small>';$('startTap').hidden=true;$('startMic').onclick=()=>{ctx();mode='tap';run()}}
+let micWant=true;try{micWant=localStorage.getItem('tsk_mic')!=='0'}catch(e){}
+function paintMic(){const b=$('micBtn');
+ if(NO_MIC){b.textContent='🎤 マイク：このアドレスでは使えへん';b.disabled=true;b.classList.remove('on');micState('none');$('startMic').innerHTML='▶ PLAY<small>ボタンでツッコむ</small>';return}
+ b.textContent=micWant?'🎤 マイク：ON':'🎤 マイク：OFF（ボタンでツッコむ）';b.classList.toggle('on',micWant);micState(micWant?'on':'off');
+ $('startMic').innerHTML=micWant?'▶ PLAY<small>声でツッコむ</small>':'▶ PLAY<small>ボタンでツッコむ</small>'}
+$('micBtn').onclick=()=>{micWant=!micWant;try{localStorage.setItem('tsk_mic',micWant?'1':'0')}catch(e){}paintMic()};
+paintMic();
 // ボタンで遊ぶときは遊び方カードの文言もボタン用に
 function guideForTap(){const g=$('guide');g.querySelector('.gt').textContent='遊び方（ボタンでOK）';
  const st=g.querySelectorAll('.steps>div p');st[2].innerHTML='「今!!」で<br><em>ツッコむボタン</em>';
- g.querySelector('.gs').innerHTML='ボタンを押すとフラッフィーが叫ぶ。<br>点数は <em>ノリ（拍ぴったり）</em> で決まる。マイクを使えば自分の声でもツッコめる'}
-if(NO_MIC)guideForTap();
-$('startTap').onclick=()=>{ctx();guideForTap();micState('off');mode=AI.sample?'type':'tap';run()};
+ g.querySelector('.gs').innerHTML='ボタンを押すとフラッフィーが叫ぶ。<br>点数は <em>ノリ（拍ぴったり）</em> で決まる。マイクをONにすると自分の声でツッコめる'}
+$('startMic').onclick=async()=>{
+ ctx();
+ if(AI.sample){mode='ai';run();return}
+ if(micWant&&!NO_MIC){
+  try{if(!analyser)await openMic();mode='mic';micState('on')}
+  catch(e){mode='tap';micState('off');guideForTap();setTimeout(()=>pop($('judge'),'マイク使えへん→ボタンで','bad'),1500)}
+ }else{mode='tap';guideForTap()}
+ run();
+};
 $('bgmBtn').onclick=()=>{bgm.on=!bgm.on;$('bgmBtn').setAttribute('aria-pressed',bgm.on);$('bgmBtn').textContent=bgm.on?'BGM ♪':'BGM ×';applyVol(.1)};
 $('trackBtn').onclick=()=>{trackIx=(trackIx+1)%TRACKS.length;showTrack();if(!inRound&&bgm.playing)bgmStart()};
 showTrack();

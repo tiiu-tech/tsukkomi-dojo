@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Mochiy+Pop+One&family=Rampart+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261211c">
-<link rel="stylesheet" href="boom.css?v=20261211c">
+<link rel="stylesheet" href="style.css?v=20261211d">
+<link rel="stylesheet" href="boom.css?v=20261211d">
 <link rel="preload" as="image" href="assets/puppet/gocha_hit_cut.png">
 <link rel="preload" as="image" href="assets/puppet/fluffy_tsukkomi_cut.png">
 <link rel="preload" as="image" href="assets/alley-off.jpg">
@@ -23,7 +23,7 @@
   <span class="bpmtag" id="bpm">138BPM</span>
   <button class="bgm" id="bgmBtn" aria-pressed="true">BGM ♪</button>
   <span class="mekuri" id="round">開演前</span>
-  <span class="mictag off" id="micTag">🎤 未確認</span>
+  <span class="mictag on" id="micTag">🎤 ON</span>
   <button class="rectag" id="recTag" hidden title="録画を止める">● REC</button>
   <span class="pts"><b id="score">0</b>pt</span>
  </div>
@@ -89,12 +89,6 @@
    <p class="note">声はこの画面の中だけで使い、保存も送信もしません。イヤホン推奨。ネタ：FILE 26「国策プロパガンダ漫才」（創作・風刺）</p>
   </div>
 
-  <div class="miccheck" id="micCheck" hidden>
-   <p class="mt">マイクのテスト</p>
-   <p class="mm" id="mcMsg"></p>
-   <div class="mbar"><i id="mcBar"></i></div>
-   <div class="mbtns"><button class="play" id="mcGo" hidden>これで始める ▶</button><button class="playsub" id="mcSkip">声出さんと始める</button><button class="playsub" id="mcTap">マイクなし（ボタン）で遊ぶ</button><button class="playsub" id="mcRetry" hidden>閉じる</button></div>
-  </div>
   <div class="think" id="think" hidden>
    <p class="tc" id="thinkCtx"></p>
    <p class="tk">ゴチャのボケ</p>
@@ -110,11 +104,9 @@
     <h2 class="chrome">ツッコミ<br>リハーサル</h2>
     <p class="sound">🔊 音が出るで。スマホはマナーモードを切って音量を上げてな</p>
     <p class="lead">漫才は頭から通しで流れる。<br>ツッコミどころで、アンタの番が回ってくる♪</p>
-    <p class="micstat" id="micStat">🎤 マイク：PLAYを押すと確認するで</p>
     <div class="playbtns">
-     <button id="startMic" class="play">▶ PLAY<small>マイクでツッコむ</small></button>
-     <button id="startTap" class="playsub">マイクなしで遊ぶ（スペースキー）</button>
-     <button id="recBtn" class="playsub recbtn">🎬 録画しながら遊ぶ：OFF</button>
+     <button id="startMic" class="play">▶ PLAY<small>声でツッコむ</small></button>
+     <div class="toggles"><button id="micBtn" class="playsub tog on">🎤 マイク：ON</button><button id="recBtn" class="playsub tog recbtn">🎬 録画しながら遊ぶ：OFF</button></div>
     </div>
    </div>
   </div>
@@ -131,8 +123,8 @@ function fitGame(){const v=window.visualViewport,W=v?v.width:innerWidth,H=v?v.he
  window.__gs=s;g.style.setProperty('--gs',s);g.style.setProperty('--gx',(W-fw*s)/2+'px');g.style.setProperty('--gy',(H-fh*s)/2+'px')}
 addEventListener('resize',fitGame);window.visualViewport&&visualViewport.addEventListener('resize',fitGame);addEventListener('orientationchange',()=>setTimeout(fitGame,250));fitGame();
 </script>
-<script src="boom.js?v=20261211c"></script>
-<script src="rec.js?v=20261211c"></script>
-<script type="module" src="game.js?v=20261211c"></script>
+<script src="boom.js?v=20261211d"></script>
+<script src="rec.js?v=20261211d"></script>
+<script type="module" src="game.js?v=20261211d"></script>
 </body>
 </html>
