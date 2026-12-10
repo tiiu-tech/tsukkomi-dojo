@@ -342,7 +342,7 @@ async function openMic(){
  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});
  const c=ctx(),src=c.createMediaStreamSource(micStream);
  analyser=c.createAnalyser();analyser.fftSize=512;levelBuf=new Float32Array(analyser.fftSize);
- src.connect(analyser);
+ src.connect(analyser);window.__micSrc=src;window.Rec&&Rec.addMic(src);
  const proc=c.createScriptProcessor(2048,1,1),mute=c.createGain();mute.gain.value=0;
  proc.onaudioprocess=e=>{if(recOn)recChunks.push({t:performance.now(),d:new Float32Array(e.inputBuffer.getChannelData(0))})};
  src.connect(proc);proc.connect(mute);mute.connect(c.destination);
@@ -839,7 +839,8 @@ async function run(){
  index=0;pos=0;total=0;maxTotal=0;combo=0;maxCombo=0;best=null;aiBest=null;comeback=false;puris=[];bonusPts=0;$('puriWall').innerHTML='';
  $('score').textContent='0';
  rounds=[...ROUNDS,FINAL]  // ネタは頭から通しで（2026-12-11）;
- $('start').hidden=true;$('intro').hidden=true;$('result').hidden=true;
+ $('start').hidden=true;$('intro').hidden=true;$('result').hidden=true;$('recDone').hidden=true;
+ if(window.Rec&&Rec.want&&!Rec.on){ctx();Rec.start()}
  await Boom.intro();
  if(!guideSeen){guideSeen=true;const gd=$('guide');gd.hidden=false;await new Promise(r=>$('guideOk').onclick=r);gd.hidden=true}
  await bgmStart();setBpm(bgm.base);setVibe(2);setSiren(0);bgmLevel(layer(),.5,.05);
@@ -877,6 +878,7 @@ async function run(){
  }
  setBpm(bgm.base);
  $('again').onclick=()=>{stopPlaying();run()};
+ if(window.Rec&&Rec.on){await sleep(3000);await Rec.stop();Rec.showDone()}
 }
 
 // マイクの状態を見える化：ヘッダーの🎤札とスタート看板の一行
@@ -929,7 +931,7 @@ showTrack();
 window.speechSynthesis?.getVoices();
 
 // boom.js（演出）から使う音と画像
-Object.assign(window,{ctx,tone,noise,airhorn,scratch,laugh,confetti,purikura,IMG});
+Object.assign(window,{recTap:()=>({c:audioCtx,master}),ctx,tone,noise,airhorn,scratch,laugh,confetti,purikura,IMG});
 Object.defineProperty(window,'sfxBus',{get:()=>sfxBus,configurable:true});
 
 // 漫才が流れている間は、舞台をタップすると1行とばす

@@ -24,6 +24,7 @@
   <button class="bgm" id="bgmBtn" aria-pressed="true">BGM ♪</button>
   <span class="mekuri" id="round">開演前</span>
   <span class="mictag off" id="micTag">🎤 未確認</span>
+  <button class="rectag" id="recTag" hidden title="録画を止める">● REC</button>
   <span class="pts"><b id="score">0</b>pt</span>
  </div>
 </header>
@@ -102,6 +103,7 @@
    <p class="tm" id="thinkMode"></p>
    <div class="tbtns"><button class="play" id="thinkGo">準備OK!</button><button class="playsub" id="thinkAgain">🔁 もう一回聞く</button></div>
   </div>
+  <div class="recdone" id="recDone" hidden></div>
   <div class="start" id="start">
    <div class="placard">
     <p class="kicker">ゴチャゴチャ横丁　深夜の路上漫才</p>
@@ -112,6 +114,7 @@
     <div class="playbtns">
      <button id="startMic" class="play">▶ PLAY<small>マイクでツッコむ</small></button>
      <button id="startTap" class="playsub">マイクなしで遊ぶ（スペースキー）</button>
+     <button id="recBtn" class="playsub recbtn">🎬 録画しながら遊ぶ：OFF</button>
     </div>
    </div>
   </div>
@@ -129,6 +132,7 @@ function fitGame(){const v=window.visualViewport,W=v?v.width:innerWidth,H=v?v.he
 addEventListener('resize',fitGame);window.visualViewport&&visualViewport.addEventListener('resize',fitGame);addEventListener('orientationchange',()=>setTimeout(fitGame,250));fitGame();
 </script>
 <script src="boom.js"></script>
+<script src="rec.js"></script>
 <script type="module" src="game.js"></script>
 </body>
 </html>

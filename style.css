@@ -652,3 +652,19 @@ body.vert .result:has(.banzuke){bottom:auto}
 .think .tc{margin:0 0 8px;font:700 14px/1.5 var(--goth);color:#9fd8e6;opacity:.9}
 .think .tc:empty{display:none}
 body.vert .think .tc{font-size:12px}
+/* 録画 */
+.rectag{font:700 12px var(--goth);color:#fff;background:#d8102c;border:none;border-radius:12px;padding:4px 9px;cursor:pointer;animation:recblink 1s steps(1) infinite;box-shadow:0 0 10px rgba(255,30,60,.7)}
+@keyframes recblink{50%{opacity:.45}}
+.placard .recbtn.on{border-color:#ff3048;color:#fff;background:rgba(216,16,44,.55);box-shadow:0 0 12px rgba(255,48,72,.7)}
+.recdone{position:absolute;z-index:30;left:50%;top:50%;translate:-50% -50%;width:min(64%,640px);max-height:94%;box-sizing:border-box;padding:16px;text-align:center;
+ background:rgba(10,6,16,.95);border:3px solid #ff3048;border-radius:14px;box-shadow:0 0 24px rgba(255,48,72,.6);display:flex;flex-direction:column;align-items:center;gap:10px}
+.recdone .rt{margin:0;font:400 22px var(--disp);color:#fff}
+.recdone video{display:block;max-width:100%;max-height:52cqh;border-radius:8px;background:#000}
+.recdone .rbtns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.recdone .play{font-size:24px;padding:12px 30px}
+.recdone a.playsub{text-decoration:none;display:inline-block}
+.recdone .rn{margin:0;font:700 11px/1.5 var(--goth);color:#9d92ad}
+body.vert .recdone{width:94%;padding:12px}
+body.vert .recdone video{max-height:46cqh}
+body.vert .recdone .rt{font-size:18px}
+body.vert .rectag{font-size:10px;padding:3px 6px}
