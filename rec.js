@@ -136,7 +136,7 @@
   try { drawEl(g, game, 1) } catch (e) { }
   // 右下に小さく看板
   g.save(); g.font = `400 ${document.body.classList.contains('vert') ? 13 : 16}px "Dela Gothic One",sans-serif`; g.textAlign = 'right'; g.fillStyle = 'rgba(255,255,255,.75)';
-  g.shadowColor = '#ff2e88'; g.shadowBlur = 8; g.fillText('ツッコミ道場☆NIGHT', S.canvas.width / S.k - 10, S.canvas.height / S.k - 10); g.restore();
+  g.shadowColor = '#ff2e88'; g.shadowBlur = 8; g.fillText('ツッコミリハーサル☆NIGHT', S.canvas.width / S.k - 10, S.canvas.height / S.k - 10); g.restore();
  }
 
  // ---------- 録画の開始・停止 ----------
@@ -176,7 +176,7 @@
  function addMic(src) { if (!S.on || S.mic || !window.recTap) return; const t = window.recTap(); S.mic = t.c.createGain(); S.mic.gain.value = 1.2; src.connect(S.mic); S.mic.connect(S.dest) }
 
  // ---------- 保存・シェアの札 ----------
- function fileName() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `tsukkomi-dojo_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.${S.blob.type.includes('mp4') ? 'mp4' : 'webm'}` }
+ function fileName() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `tsukkomi-rehearsal_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.${S.blob.type.includes('mp4') ? 'mp4' : 'webm'}` }
  function showDone() {
   if (!S.blob || !S.blob.size) return;
   const box = $('recDone'), url = URL.createObjectURL(S.blob), name = fileName();
@@ -190,7 +190,7 @@
    <button class="playsub" id="recClose">閉じる</button></div>
    <p class="rn">${S.blob.type.includes('mp4') ? '' : 'この端末ではWebM形式で保存されるで（Xに上げるならmp4に変換してな）。'}読み上げのセリフの声は入らへん（字幕は入る）。</p>`;
   box.hidden = false;
-  if (shareOk) $('recShare').onclick = async () => { try { await navigator.share({ files: [file], text: '#ツッコミ道場 で漫才にツッコんでみた' }) } catch (e) { } };
+  if (shareOk) $('recShare').onclick = async () => { try { await navigator.share({ files: [file], text: '#ツッコミリハーサル で漫才にツッコんでみた' }) } catch (e) { } };
   $('recClose').onclick = () => { box.hidden = true };
  }
 

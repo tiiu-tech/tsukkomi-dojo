@@ -1,4 +1,4 @@
-// ツッコミ道場☆NIGHT — 度肝を抜く演出（Boom）
+// ツッコミリハーサル☆NIGHT — 度肝を抜く演出（Boom）
 // 押すたびに世界がひっくり返る。game.js の効果音（noise/tone/airhorn…）と画像（IMG）を使う。
 const Boom = (() => {
  const stage = () => document.getElementById('stage');
@@ -190,7 +190,7 @@ const Boom = (() => {
   const n = 7, ws = [];
   for (let i = 0; i < n; i++) {
    await wait(110);
-   const w = overlay('errwin', `<div class="tt">ツッコミ道場.exe <i>×</i></div><p><b>!!</b> ツッコミ不足エラー<br><small>ボケが ${Math.floor(rnd(3, 99))} 個 たまっています</small></p><button>ゆるさん</button>`);
+   const w = overlay('errwin', `<div class="tt">ツッコミリハーサル.exe <i>×</i></div><p><b>!!</b> ツッコミ不足エラー<br><small>ボケが ${Math.floor(rnd(3, 99))} 個 たまっています</small></p><button>ゆるさん</button>`);
    w.style.left = (12 + i * 5) + '%'; w.style.top = (10 + i * 6) + '%'; ws.push(w);
    tone(ctx().currentTime, 880, .09, .12, 'square'); tone(ctx().currentTime + .1, 660, .12, .12, 'square');
   }
@@ -285,7 +285,7 @@ const Boom = (() => {
   init() { layer = el('div', 'boomlayer'); stage().append(layer) },
   setRound(i) { round = i },
   async intro() {
-   const o = overlay('sunburst intro', `<div class="b3d">${[...'ツッコミ道場'].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('')}</div><p class="night">☆NIGHT☆</p>`);
+   const o = overlay('sunburst intro', `<div class="b3d">${[...'ツッコミリハーサル'].map((ch, i) => (i === 4 ? '<b class="brk"></b>' : '') + `<span style="--i:${i}">${ch}</span>`).join('')}</div><p class="night">☆NIGHT☆</p>`);
    boomSnd(1.3); shake(1.6, 700); airhorn(); await wait(1500);
    o.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(3)', opacity: 0 }], { duration: 350, fill: 'forwards' }); kill(o, 400); await wait(300);
   },
