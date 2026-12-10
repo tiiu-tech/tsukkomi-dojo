@@ -101,7 +101,7 @@ function say(character,text,pitch,rate){
 // assets/voice/index.json に ["gocha_r01.wav","fluffy_r01_honke.wav",...] のように並べる
 ROUNDS.forEach((r,i)=>r.id='r'+String(i+1).padStart(2,'0'));FINAL.id='final';
 let voiceList=null;
-const voiceReady=fetch('assets/voice/index.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>voiceList=new Set(l));
+const voiceReady=fetch('assets/voice/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>voiceList=new Set(l));
 const voiceBuf={};
 function voiceFile(name){
  if(!voiceList||!voiceList.has(name))return null;
