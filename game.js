@@ -117,7 +117,9 @@ async function sayLine(i,token){
  showLine(who,text);
  const el=who==='gocha'?$('gochaImg'):$('fluffyImg');el.classList.add('talk');
  const r=ROUNDS.find(x=>x.at-1===i)||(FINAL.at-1===i?FINAL:null);
- const file=who==='gocha'&&r?`gocha_${r.id}.wav`:`line_${String(i).padStart(2,'0')}.wav`;
+ const lineFile=k=>{const rr=ROUNDS.find(x=>x.at-1===k)||(FINAL.at-1===k?FINAL:null);return k%2===0&&rr?`gocha_${rr.id}.wav`:`line_${String(k).padStart(2,'0')}.mp3`};
+ const file=lineFile(i);
+ for(const k of [i+1,i+2])if(k<SCRIPT.length)voiceFile(lineFile(k)); // 次のセリフを先読み
  await Promise.race([speak(who,file,text),new Promise(res=>skipLine=res)]);
  skipLine=null;el.classList.remove('talk');
  if(token===roundToken)await sleep(220);
@@ -830,7 +832,7 @@ async function playRound(r){
  undoEv?.();await Boom.burst();
  stopPlaying();
  pos=r.at+1;
- if(r.tail){res.hidden=true;setFluffy('idle');setGocha('idle');showLine('fluffy',r.tail);$('fluffyImg').classList.add('talk');await speak('fluffy','',r.tail);$('fluffyImg').classList.remove('talk')}
+ if(r.tail){res.hidden=true;setFluffy('idle');setGocha('idle');showLine('fluffy',r.tail);$('fluffyImg').classList.add('talk');await speak('fluffy',`tail_${r.id}.mp3`,r.tail);$('fluffyImg').classList.remove('talk')}
  res.innerHTML='';stageMode(null);$('uke').className='uke';$('combo').className='combo';$('judge').className='judge';
 }
 

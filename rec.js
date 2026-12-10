@@ -228,7 +228,7 @@
    <p class="rh">${S.clips.length ? '1問ずつの名場面クリップは、ボケ→ツッコミ→反応だけ（考えてる時間は入らへん）' : ''}</p>
    <div class="sns">${SNS.map(s => `<button class="snsb ${s.key}" data-k="${s.key}">${s.name}<small></small></button>`).join('')}</div>
    <div class="rbtns"><button class="playsub" id="recShare">📤 その他・保存</button><button class="playsub" id="recClose">閉じる</button></div>
-   <p class="rn">${ext === 'mp4' ? '' : 'この端末ではWebM形式になるで（SNSに上げるならmp4に変換してな）。'}読み上げのセリフの声は入らへん（字幕は入る）。</p>
+   <p class="rn">${ext === 'mp4' ? '' : 'この端末ではWebM形式になるで（SNSに上げるならmp4に変換してな）。'}</p>
    <p class="rtoast" id="recToast" hidden></p>`;
   const paintSel = () => {
    $('recVideo').src = sel.url;

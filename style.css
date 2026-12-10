@@ -687,3 +687,4 @@ body.vert .rectag{font-size:10px;padding:3px 6px}
 .recdone .rtoast{position:absolute;left:4%;right:4%;bottom:4%;margin:0;padding:10px 12px;border-radius:10px;background:#fff;color:#111;font:800 13px/1.5 var(--goth);box-shadow:0 6px 20px rgba(0,0,0,.5)}
 body.vert .recdone .sns{grid-template-columns:repeat(2,1fr)}
 body.vert .recdone video{max-height:36cqh}
+.recdone .rn:empty{display:none}
